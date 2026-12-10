@@ -1,34 +1,34 @@
-# steam-bridge — Plan de Arquitectura
+# steam-bridge — Architecture Plan
 
-Capa de puente e integración con Steam para ejecutar juegos de Steam del usuario de forma nativa en macOS (Apple Silicon), preservando la verificación legítima de licencias.
-
----
-
-## 🎯 Objetivo
-Permitir que juegos nativos o recompilados se comuniquen con el cliente de Steam para macOS mediante su AppID, validando la propiedad de la cuenta sin requerir emuladores pesados ni violar mecanismos de DRM.
+Bridge and integration layer with Steam to run the user's Steam games natively on macOS (Apple Silicon), preserving legitimate license verification.
 
 ---
 
-## 🔬 Referencias de Investigación y Código Abierto
+## 🎯 Goal
+Let native or recompiled games talk to the Steam client for macOS through their AppID, validating account ownership without requiring heavy emulators or breaking DRM mechanisms.
+
+---
+
+## 🔬 Research and Open-Source References
 
 * **[NotProton (`NotProtonNot/NotProton`)](https://github.com/NotProtonNot/NotProton):**
-  * Habilita la funcionalidad nativa de **Steam Play** en el cliente de Steam para macOS.
-  * **Componentes clave a estudiar/reutilizar:**
-    * `lsteamclient`: Port a macOS del wrapper de Valve para comunicar llamadas de Windows con el cliente real.
-    * `steam-shim`: Port de `steam-helper` de Proton 9.0 para coordinar el arranque de juegos con el cliente de Steam.
-* **Proyectos afines del ecosistema:**
-  * `natbro/kaon` (Kaon de Nat Brown).
-  * `mont127/Neutron` (Neutron de mont127).
+  * Enables native **Steam Play** functionality in the Steam client for macOS.
+  * **Key components to study/reuse:**
+    * `lsteamclient`: macOS port of Valve's wrapper that connects Windows calls with the real client.
+    * `steam-shim`: port of Proton 9.0's `steam-helper` to coordinate game launch with the Steam client.
+* **Related projects in the ecosystem:**
+  * `natbro/kaon` (Kaon by Nat Brown).
+  * `mont127/Neutron` (Neutron by mont127).
 
 ---
 
-## 💡 Principio de Diseño (Bridge Pattern)
-1. El juego recompilado solicita la API de Steam (`steam_api64.dll` o `steam_api.dll`).
-2. El shim intercepta la llamada y la reenvía a la librería oficial de macOS de Valve (`libsteam_api.dylib`) o a través de `lsteamclient`.
-3. El cliente de Steam autenticado en macOS valida que el usuario realmente es el dueño del juego en su biblioteca.
+## 💡 Design Principle (Bridge Pattern)
+1. The recompiled game requests the Steam API (`steam_api64.dll` or `steam_api.dll`).
+2. The shim intercepts the call and forwards it to Valve's official macOS library (`libsteam_api.dylib`) or through `lsteamclient`.
+3. The Steam client authenticated on macOS validates that the user really owns the game in their library.
 
 ---
 
-## 🎮 Juegos que lo usan
+## 🎮 Games that use it
 * `aomretold-mac` (*Age of Mythology: Retold*, Steam)
 * `sims2-mac` (*The Sims 2 Legacy Collection*, Steam — `steam_api.dll`)

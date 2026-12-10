@@ -1,24 +1,24 @@
 # steam-bridge
 
-Puente con el cliente de Steam para macOS: valida que la cuenta del usuario tenga el juego.
+Bridge to the Steam client for macOS: validates that the user's account owns the game.
 
-Parte de MackyGames: juegos clásicos de PC nativos en Mac con Apple Silicon, sin Wine ni Rosetta.
+Part of MackyGames: classic PC games running natively on Mac with Apple Silicon, without Wine or Rosetta.
 
-## Estado
+## Status
 
-Solo plan, todavía sin código. Plan en [PLAN.md](PLAN.md).
+Plan only, no code yet. Plan in [PLAN.md](PLAN.md).
 
-## Compilar y probar
+## Build and test
 
-Pasos en [AGENTS.md](AGENTS.md#cómo-correrlo).
+Steps in [AGENTS.md](AGENTS.md#how-to-run-it).
 
-## Cómo está hecho
+## How it is built
 
-Reglas y decisiones en [AGENTS.md](AGENTS.md).
+Rules and decisions in [AGENTS.md](AGENTS.md).
 
-## Licencia
+## License
 
-El código de este repositorio se publica bajo la [licencia MIT](LICENSE), © Lovozeto - Esteban Loboguerrero.
+The code in this repository is released under the [MIT license](LICENSE), © Lovozeto - Esteban Loboguerrero.
 
-- Los juegos, sus archivos y sus marcas son de sus dueños y no se incluyen aquí.
-- MackyGames es una marca de Lovozeto - Esteban Loboguerrero. La licencia MIT cubre el código, no el nombre ni la marca.
+- The games, their files and their trademarks belong to their owners and are not included here.
+- MackyGames is a trademark of Lovozeto - Esteban Loboguerrero. The MIT license covers the code, not the name or the brand.
