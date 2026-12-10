@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] `ctest --test-dir build --output-on-failure` green (or `tools/macky probar`)
+- [ ] `ctest --test-dir build --output-on-failure` green (or `tools/macky test`)
 - [ ] Touched GPU: also green with `MTL_DEBUG_LAYER=1` (0 validation errors) and `MACKY_GPU_LEGACY=1`
 - [ ] Changed the MSL the translator emits: bumped `kTranslatorVersion` (or `kIrVersion` for `macky::ir`)
 - [ ] New reusable symptom: row added to `macky-core/docs/sintomas.md`
