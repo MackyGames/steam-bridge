@@ -1,4 +1,4 @@
-# Repo kit (macky-core tools/plantillas/github, `macky repos sync`). Area labels from changed paths
+# Repo kit (macky-core tools/templates/github, `macky repos sync`). Area labels from changed paths
 # (.github/labeler.yml). pull_request_target so it can label PRs; it never checks out PR code.
 name: pr-labeler
 
