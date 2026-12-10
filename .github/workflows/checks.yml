@@ -1,0 +1,34 @@
+# Repo kit (macky-core tools/plantillas/github, `macky repos sync`). Do not edit here: change the
+# template in macky-core and sync again. The checks live in macky-core's reusable checks.yml.
+name: checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    permissions:
+      contents: read
+    uses: MackyGames/macky-core/.github/workflows/checks.yml@b846bcd863fa04d39ed98b588b579646ca086c4e # main
+    with:
+      allow-paths: ""
+
+  full-build:
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'full-build')
+    permissions:
+      contents: read
+    uses: MackyGames/macky-core/.github/workflows/full-build.yml@b846bcd863fa04d39ed98b588b579646ca086c4e # main
+    with:
+      needs-core: false
+      app-id: ${{ vars.MACKY_BOT_APP_ID }}
+    secrets:
+      app-key: ${{ secrets.MACKY_BOT_PRIVATE_KEY }}

@@ -1,0 +1,55 @@
+name: Symptom / bug
+description: Something a game does wrong on the Mac (crash, wrong picture, sound, input, slowness)
+type: Bug
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check `macky-core/docs/sintomas.md` first: the same symptom may already have a known cause.
+        Never attach game files, `.dylib` modules, keys or personal data (paths with your user name, IPs, MACs).
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Repo of the game, e.g. sims2-mac
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition and exe SHA-256
+      description: Edition (store, version, language) and `shasum -a 256 <exe>`; it must match a line of `data/exe_sha256.txt`
+      placeholder: "rld-s2mg, 94ca5098cc5d715d883304e6850d4ab043c47cc4c142dbfa85f82edb37d44cb0"
+    validations:
+      required: true
+  - type: input
+    id: core
+    attributes:
+      label: macky-core hash
+      description: "`git -C ../macky-core rev-parse --short HEAD`, or the version the app shows"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens and what should happen
+      description: Behavior on Windows with the same exe is the reference
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log summary
+      description: Output of `tools/macky log <log file>` (not the whole log)
+      render: text
+  - type: textarea
+    id: repro
+    attributes:
+      label: Repro script
+      description: Steps or a `guiones/*.txt` test script that reaches the symptom
+  - type: textarea
+    id: diag
+    attributes:
+      label: Diagnostic export
+      description: Attach the zip from *Help > Export diagnostics* if the game has it

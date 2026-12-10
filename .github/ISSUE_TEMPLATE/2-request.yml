@@ -1,0 +1,32 @@
+name: Request to another repo
+description: Ask another MackyGames repo (usually macky-core) for something this repo needs
+type: Feature
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open this in the repo that has to do the work. After creating it, add the label `request:<your repo>`
+        (the repo the request comes from). When it lands, the owner comments the hash; the asking repo tracks
+        its follow-up with the `upstream` label and closes it when it bumps the dependency.
+  - type: input
+    id: origin
+    attributes:
+      label: Requested by (repo)
+      placeholder: sims2-mac
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What is needed and why
+      description: The behavior the requesting repo needs, with evidence (log, Ghidra address, test)
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How the requesting repo will know it works (test, script, measurement)
+    validations:
+      required: true

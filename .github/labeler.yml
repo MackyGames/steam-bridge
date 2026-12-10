@@ -1,0 +1,13 @@
+# actions/labeler config (pr-labeler.yml): area labels from the paths a PR touches. Store bridges.
+area:stores:
+  - changed-files:
+      - any-glob-to-any-file: ["src/**", "include/**"]
+area:kb:
+  - changed-files:
+      - any-glob-to-any-file: ["docs/**", "*.md"]
+area:tooling:
+  - changed-files:
+      - any-glob-to-any-file: ["tools/**", ".github/**", "CMakeLists.txt", "cmake/**"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/workflows/**"]
