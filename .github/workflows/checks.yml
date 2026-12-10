@@ -18,7 +18,7 @@ jobs:
   checks:
     permissions:
       contents: read
-    uses: MackyGames/macky-core/.github/workflows/checks.yml@f86e8ed260792eca37574950b5e5d185681c92f6 # feat/repo-kit
+    uses: MackyGames/macky-core/.github/workflows/checks.yml@b846bcd863fa04d39ed98b588b579646ca086c4e # main
     with:
       allow-paths: ""
 
@@ -26,7 +26,7 @@ jobs:
     if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'full-build')
     permissions:
       contents: read
-    uses: MackyGames/macky-core/.github/workflows/full-build.yml@f86e8ed260792eca37574950b5e5d185681c92f6 # feat/repo-kit
+    uses: MackyGames/macky-core/.github/workflows/full-build.yml@b846bcd863fa04d39ed98b588b579646ca086c4e # main
     with:
       needs-core: false
       app-id: ${{ vars.MACKY_BOT_APP_ID }}
