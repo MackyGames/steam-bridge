@@ -1,0 +1,21 @@
+name: Epic
+description: A goal made of several tasks (each task becomes a sub-issue)
+type: Epic
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: One line per task; each one becomes a sub-issue of this epic
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+    validations:
+      required: true

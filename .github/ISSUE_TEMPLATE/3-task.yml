@@ -1,0 +1,23 @@
+name: Task / idea
+description: A piece of work or an idea to plan
+type: Task
+labels: ["needs-triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: Steps, files and the agent that fits (agents/README.md), if known
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Tests green and, when it changes behavior, checked in the running app
+    validations:
+      required: true

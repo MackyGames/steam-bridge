@@ -1,0 +1,25 @@
+# Repo kit (macky-core tools/plantillas/github, `macky repos sync`). Area labels from changed paths
+# (.github/labeler.yml). pull_request_target so it can label PRs; it never checks out PR code.
+name: pr-labeler
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] only reads paths through the API; no PR code is checked out or run
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: pr-labeler-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        with:
+          sync-labels: false

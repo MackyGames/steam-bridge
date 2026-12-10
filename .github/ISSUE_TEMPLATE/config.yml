@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Known symptoms (docs/sintomas.md)
+    url: https://github.com/MackyGames/macky-core/blob/main/docs/sintomas.md
+    about: Look here first; the same symptom may already have a known cause and fix.
+  - name: macky-core board
+    url: https://github.com/orgs/MackyGames/projects/2
+    about: Epics and tasks of macky-core.
