@@ -1,21 +1,21 @@
 # steam-bridge
 
-Primero lee las reglas del org en `../AGENTS.md` y el índice de síntomas en `../macky-core/docs/sintomas.md`.
+First read the org rules in `../AGENTS.md` and the symptoms index in `../macky-core/docs/sintomas.md`.
 
 @../AGENTS.md
 
-## Estado
+## Status
 
-Solo plan, todavía sin código. El plan está en [PLAN.md](PLAN.md).
+Plan only, no code yet. The plan is in [PLAN.md](PLAN.md).
 
-## Cómo correrlo
+## How to run it
 
-Pendiente.
+Pending.
 
-## Hallazgos
+## Findings
 
-Datos de este proyecto que no sirven a otros: direcciones, formatos propios, medidas. Lo que sí le sirva a otro port va en `../macky-core/docs/sintomas.md`.
+Data from this project that is of no use to others: addresses, its own formats, measurements. Whatever is useful to another port goes in `../macky-core/docs/sintomas.md`.
 
-## Abierto
+## Open
 
-Pendiente.
+Pending.
