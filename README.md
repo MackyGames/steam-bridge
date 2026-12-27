@@ -6,7 +6,7 @@ Part of MackyGames: classic PC games running natively on Mac with Apple Silicon,
 
 ## Status
 
-Plan only, no code yet. Plan in [PLAN.md](PLAN.md).
+"Macky-Games" compatibility tool for Steam for Mac, Steam loads it, no game launched with it yet ([docs/compat-tool.md](docs/compat-tool.md)). Plan in [PLAN.md](PLAN.md).
 
 ## Build and test
 

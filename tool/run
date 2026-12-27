@@ -1,0 +1,112 @@
+#!/bin/sh
+# Macky-Games compatibility tool. Steam runs it as: run <verb> <exe> [launch options]
+#
+# Verbs seen on Steam for Mac: `run` for the install script evaluator, before the game, and
+# `waitforexitandrun` for the game. Steam shows the game as running while this process lives, so the
+# game replaces it (exec): same pid, same exit code, and Stop reaches the game.
+#
+# /bin/sh is protected by the system, so the DYLD_* variables Steam passes (its overlay, and any
+# library loaded into Steam itself) never reach the game.
+set -u
+
+tool_dir=$(cd "$(dirname "$0")" && pwd -P)
+verb=${1-}
+[ $# -eq 0 ] || shift
+
+app_id=${STEAM_COMPAT_APP_ID-}
+case $app_id in '' | 0) app_id=${SteamAppId-} ;; esac
+case $app_id in *[!0-9]*) app_id= ;; esac
+
+log_dir=$HOME/Library/Logs/MackyGames
+log=$log_dir/steam-${app_id:-unknown}.log
+mkdir -p "$log_dir" 2>/dev/null
+[ "$verb" != waitforexitandrun ] || : > "$log" 2>/dev/null
+[ -w "$log" ] || : > "$log" 2>/dev/null || log=/dev/null
+say() { printf '[macky-games] %s\n' "$*" >> "$log"; }
+
+# Ends the launch and tells the player why. The text is an argument, never part of the script.
+fail() {
+  say "error: $1"
+  if [ -z "${MACKY_STEAM_NO_ALERT-}" ]; then
+    /usr/bin/osascript -e 'on run a' \
+      -e 'display alert "Macky-Games" message (item 1 of a) giving up after 60' -e 'end run' \
+      "$1" > /dev/null 2>&1
+  fi
+  exit 1
+}
+
+lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+
+case $verb in
+  waitforexitandrun) ;;
+  getcompatpath | getnativepath) # no prefix: a path is the same on both sides
+    printf '%s\n' "${1-}"
+    exit 0
+    ;;
+  run)
+    # The install script writes the Windows registry and runs redistributables. The MackyGames app
+    # of each game brings its own registry, so there is nothing to do and nothing failed.
+    case $(lower "${1-}") in *iscriptevaluator.exe) exit 0 ;; esac
+    say "error: helper not supported: ${1-}"
+    exit 1
+    ;;
+  *)
+    say "error: unknown verb: $verb"
+    exit 1
+    ;;
+esac
+
+exe=${1-}
+[ $# -eq 0 ] || shift
+say "$(date '+%Y-%m-%d %H:%M:%S') app $app_id exe $exe"
+say "SteamAppId=${SteamAppId-unset} SteamGameId=${SteamGameId-unset} STEAM_COMPAT_APP_ID=${STEAM_COMPAT_APP_ID-unset}"
+say "STEAM_COMPAT_INSTALL_PATH=${STEAM_COMPAT_INSTALL_PATH-unset}"
+say "STEAM_COMPAT_DATA_PATH=${STEAM_COMPAT_DATA_PATH-unset}"
+say "overlay offered: ${STEAM_DYLD_INSERT_LIBRARIES-no}"
+[ $# -eq 0 ] || say "launch options ignored: $*"
+
+conf=$tool_dir/games/$app_id.conf
+[ -n "$app_id" ] && [ -f "$conf" ] || fail "Macky-Games does not support this game yet. Choose another compatibility tool in the game's properties."
+
+value() { sed -n "s/^$1=//p" "$conf" | head -1; }
+name=$(value name)
+bundle_id=$(value bundle_id)
+program=$(value program)
+rel_exe=$(value exe)
+root_env=$(value root_env)
+
+[ -f "$exe" ] || fail "$name: Steam's copy was not found. If it is on an external disk, connect it and try again."
+
+# The game's folder is what is left of the exe Steam gave us.
+case $(lower "$exe") in
+  */"$(lower "$rel_exe")") root=$(printf '%s' "$exe" | cut -c "1-$((${#exe} - ${#rel_exe} - 1))") ;;
+  *) fail "$name: Macky-Games cannot open $(basename "$exe")." ;;
+esac
+
+is_app() {
+  [ -x "$1/$program" ] &&
+    [ "$(/usr/bin/plutil -extract CFBundleIdentifier raw "$1/Contents/Info.plist" 2>/dev/null)" = "$bundle_id" ]
+}
+
+# Where the app was when it registered the tool; if it moved, wherever Spotlight sees it.
+app=
+if [ -f "$tool_dir/games/$app_id.app" ]; then
+  app=$(head -1 "$tool_dir/games/$app_id.app")
+  is_app "$app" || app=
+fi
+if [ -z "$app" ] && [ -z "${MACKY_STEAM_NO_SPOTLIGHT-}" ]; then
+  app=$(/usr/bin/mdfind "kMDItemCFBundleIdentifier == '$bundle_id'" 2>/dev/null | while IFS= read -r found; do
+    if is_app "$found"; then
+      printf '%s\n' "$found"
+      break
+    fi
+  done)
+fi
+[ -n "$app" ] || fail "The $name app from MackyGames is not on this Mac. Install it and try again."
+
+# Only the game gets these: in a helper, Steam would take the helper for the game.
+export SteamAppId="${SteamAppId:-$app_id}" SteamGameId="${SteamGameId:-$app_id}"
+export "$root_env=$root"
+say "app $app"
+say "$root_env=$root"
+exec "$app/$program" --exe "$exe" >> "$log" 2>&1
