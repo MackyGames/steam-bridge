@@ -1,0 +1,86 @@
+#!/bin/sh
+# Puts the Macky-Games compatibility tool in Steam's folder, or takes it out.
+#   macky-steam install --app <game.app>   add the tool, or update it, and record where the game is
+#   macky-steam remove                     delete our tool folder, and only that
+#   macky-steam status                     what is there
+# Steam reads the folder when it starts. MACKY_STEAM_ROOT changes Steam's folder (tests).
+set -eu
+
+here=$(cd "$(dirname "$0")" && pwd -P)
+steam=${MACKY_STEAM_ROOT:-$HOME/Library/Application Support/Steam}
+tools=$steam/compatibilitytools.d
+target=$tools/macky-games
+marker=.macky-games
+
+die() {
+  echo "macky-steam: $*" >&2
+  exit 1
+}
+
+# The marker says the folder is ours. A link is never ours.
+ours() { [ ! -L "$target" ] && [ -f "$target/$marker" ]; }
+
+install_tool() {
+  [ "${1-}" = --app ] && [ $# -eq 2 ] || die "usage: macky-steam install --app <game.app>"
+  [ -d "$2" ] || die "no app at $2"
+  app=$(cd "$2" && pwd -P)
+  [ -d "$steam" ] || die "Steam has not been opened on this Mac yet ($steam)"
+  [ ! -e "$target" ] && [ ! -L "$target" ] || ours || die "$target exists and is not ours; left untouched"
+
+  bundle_id=$(/usr/bin/plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist" 2>/dev/null) ||
+    die "$app has no bundle identifier"
+  conf=$(grep -lx "bundle_id=$bundle_id" "$here"/tool/games/*.conf | head -1)
+  [ -n "$conf" ] || die "$bundle_id is not a game this tool knows"
+  app_id=$(basename "$conf" .conf)
+  [ -x "$app/$(sed -n 's/^program=//p' "$conf")" ] || die "$app is not complete"
+
+  mkdir -p "$tools"
+  # Hidden from Steam while it is half written: there is no compatibilitytool.vdf one level below.
+  stage=$(mktemp -d "$steam/.macky-games.XXXXXX")
+  trap 'rm -rf "$stage"' EXIT
+  mkdir "$stage/new"
+  cp -R "$here/tool/." "$stage/new/"
+  chmod 755 "$stage/new/run"
+  # Games registered before keep their app.
+  if ours; then
+    for old in "$target"/games/*.app; do
+      [ ! -f "$old" ] || cp "$old" "$stage/new/games/"
+    done
+  fi
+  printf '%s\n' "$app" > "$stage/new/games/$app_id.app"
+  : > "$stage/new/$marker"
+  [ ! -e "$target" ] || mv "$target" "$stage/old"
+  if ! mv "$stage/new" "$target"; then
+    [ ! -e "$stage/old" ] || mv "$stage/old" "$target"
+    die "could not write $target"
+  fi
+  echo "installed $target ($app_id -> $app)"
+}
+
+case ${1-} in
+  install)
+    shift
+    install_tool "$@"
+    ;;
+  remove)
+    if ours; then
+      rm -rf "$target"
+      echo "removed $target"
+    elif [ -e "$target" ] || [ -L "$target" ]; then
+      die "$target is not ours; left untouched"
+    else
+      echo "not installed"
+    fi
+    ;;
+  status)
+    if ours; then
+      echo "installed $target"
+      for file in "$target"/games/*.app; do
+        [ ! -f "$file" ] || echo "$(basename "$file" .app) $(head -1 "$file")"
+      done
+    else
+      echo "not installed"
+    fi
+    ;;
+  *) die "usage: macky-steam install --app <game.app> | remove | status" ;;
+esac

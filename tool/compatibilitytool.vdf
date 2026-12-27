@@ -1,0 +1,13 @@
+"compatibilitytools"
+{
+  "compat_tools"
+  {
+    "macky-games"
+    {
+      "install_path" "."
+      "display_name" "Macky-Games"
+      "from_oslist" "windows"
+      "to_oslist" "macos"
+    }
+  }
+}
