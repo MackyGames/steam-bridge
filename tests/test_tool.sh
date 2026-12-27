@@ -96,6 +96,14 @@ STEAM_COMPAT_APP_ID=../3314070 steam_runs waitforexitandrun "$exe"
 check "an app id is only digits" 1 $?
 STEAM_COMPAT_APP_ID=0 SteamAppId=3314070 steam_runs waitforexitandrun "$exe"
 check "app id from SteamAppId" 7 $?
+# Steam opened from the Dock has no LANG; from a terminal it does.
+accents="$tmp/Disco Ñandú/Los Sims"
+mkdir -p "$accents/EP9/TSBin"
+: > "$accents/EP9/TSBin/Sims2EP9.exe"
+for lang in C en_US.UTF-8; do
+  LC_ALL=$lang steam_runs waitforexitandrun "$accents/EP9/TSBin/Sims2EP9.exe"
+  check "folder with accents, $lang" "$accents" "$(sed -n 2p "$HOME/seen")"
+done
 mv "$app" "$tmp/moved.app"
 steam_runs waitforexitandrun "$exe"
 check "app not on this Mac" 1 $?

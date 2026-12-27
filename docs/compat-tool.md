@@ -26,6 +26,14 @@ Seen in Esteban's `console_log.txt` and `compat_log.txt`, 2026-11-27 and 2026-12
 | The game | `/bin/sh -c "'<tool>/.'/run waitforexitandrun  '<exe>'"` |
 | Exit | Steam follows the pid it started and its children; the game stops being "Running" when they end |
 
+## Tried in Steam
+
+2026-12-27, client build 1797911173 with NotProton 1.2.7, Esteban's account:
+
+- After `install` and one restart, `compat_log.txt` says `Registering tool macky-games` and `Loaded manifest for tool macky-games`. NotProton's tool stays next to it.
+- Macky-Games shows up in the game's Compatibility tab. Once chosen: `Mapping AppID 3314070 to tool "macky-games"`. No other restart was needed.
+- **Not tried: the launch.** The Steam copy of The Sims 2 does not start in our app yet (`Application load error S:0000065432`), so the running state, Stop, the exit code and macOS permission prompts are only covered by `tests/test_tool.sh`.
+
 ## What `run` does
 
 | Verb | Result |
